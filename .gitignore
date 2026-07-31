@@ -1,0 +1,8 @@
+.venv/
+.env
+docs/
+orchestration/
+*.exe
+build/
+dist/
+__pycache__/
