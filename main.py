@@ -5,6 +5,26 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
+HELP_TEXT = '''사용법:
+  python3 main.py "제목/내용"
+  pyTele.exe "제목/내용"
+  python3 main.py -h | --help
+
+권장 메시지 형식:
+  [컴퓨터명-에이전트명]
+
+  제목
+
+  내용
+
+이 컴퓨터 실행 예:
+  python3 main.py $'[우분투-GPT]\\n\\n제목\\n\\n내용'
+
+여러 인자는 공백으로 연결됩니다. 권장 형식은 호출자가 메시지에 직접 입력합니다.
+4096자를 넘는 메시지는 순서대로 나누어 전송합니다.
+설정은 실행 파일 또는 main.py와 같은 폴더의 .env에서 읽습니다.'''
+
+
 class ConfigError(Exception):
     pass
 
@@ -126,11 +146,12 @@ def main():
     configure_console()
 
     args = sys.argv[1:]
+    if args in (["-h"], ["--help"]):
+        print(HELP_TEXT)
+        return 0
+
     if not args:
-        print(
-            '사용법: python main.py "내용" 또는 pyTele.exe "내용"',
-            file=sys.stderr,
-        )
+        print(HELP_TEXT, file=sys.stderr)
         return 2
 
     message = build_message(args)
